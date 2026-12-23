@@ -2,114 +2,622 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <title>77-Maktab Test Tizimi</title>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background-color: #f3f4f6; padding: 15px; margin: 0; color: #333; }
-        .header { text-align: center; margin-bottom: 20px; }
-        .card { background: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .option { display: block; background: #ffffff; border: 2px solid #e5e7eb; padding: 12px; margin: 10px 0; border-radius: 10px; cursor: pointer; transition: 0.3s; }
-        .option:hover { border-color: #0088cc; background: #f0f9ff; }
-        .correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #166534; }
-        .wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; }
-        .explanation { margin-top: 10px; padding: 12px; background: #fef9c3; border-radius: 8px; font-size: 0.9em; display: none; border-left: 4px solid #facc15; }
-        #loading { text-align: center; margin-top: 50px; font-size: 1.2em; color: #0088cc; font-weight: bold; }
-        .send-btn { width: 100%; padding: 15px; background: #0088cc; color: white; border: none; border-radius: 12px; font-size: 1.1em; font-weight: bold; display: none; cursor: pointer; margin-top: 20px; }
-        .disabled { pointer-events: none; }
+        :root {
+            --bg: var(--tg-theme-secondary-bg-color, #f1f5f9);
+            --card-bg: var(--tg-theme-bg-color, #ffffff);
+            --text: var(--tg-theme-text-color, #0f172a);
+            --muted: var(--tg-theme-hint-color, #64748b);
+            --primary: var(--tg-theme-button-color, #2563eb);
+            --primary-text: var(--tg-theme-button-text-color, #ffffff);
+            --border: #e2e8f0;
+            --ok-bg: #dcfce7;
+            --ok-border: #22c55e;
+            --ok-text: #166534;
+            --err-bg: #fee2e2;
+            --err-border: #ef4444;
+            --err-text: #991b1b;
+            --warn-bg: #fef9c3;
+            --warn-border: #eab308;
+            --warn-text: #713f12;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0 0 32px;
+            line-height: 1.45;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary), #4f46e5);
+            color: var(--primary-text);
+            padding: 18px 16px 22px;
+            border-bottom-left-radius: 22px;
+            border-bottom-right-radius: 22px;
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.22);
+        }
+
+        .hero h1 {
+            margin: 0 0 6px;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.82rem;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 4px 10px;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+        }
+
+        .sticky-stats {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--card-bg);
+            margin: -10px 14px 14px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+            display: none;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), #22c55e);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 14px;
+        }
+
+        .notice {
+            background: var(--warn-bg);
+            border-left: 4px solid var(--warn-border);
+            color: var(--warn-text);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+            display: none;
+        }
+
+        #loading {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .spinner {
+            width: 38px;
+            height: 38px;
+            border: 4px solid #cbd5e1;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            margin: 0 auto 14px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .q-title {
+            font-weight: 650;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .q-num {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            margin-right: 6px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            text-align: left;
+            background: var(--card-bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+            padding: 11px 12px;
+            margin: 8px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.94rem;
+            transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .option:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .option:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+
+        .option-letter {
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 700;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option.correct {
+            background: var(--ok-bg);
+            border-color: var(--ok-border);
+            color: var(--ok-text);
+        }
+        .option.correct .option-letter {
+            background: var(--ok-border);
+            color: #fff;
+        }
+
+        .option.wrong {
+            background: var(--err-bg);
+            border-color: var(--err-border);
+            color: var(--err-text);
+        }
+        .option.wrong .option-letter {
+            background: var(--err-border);
+            color: #fff;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            padding: 11px 12px;
+            background: var(--warn-bg);
+            color: var(--warn-text);
+            border-radius: 10px;
+            font-size: 0.88rem;
+            display: none;
+            border-left: 4px solid var(--warn-border);
+        }
+
+        .result-card {
+            display: none;
+            text-align: center;
+            padding: 24px 18px;
+        }
+
+        .result-emoji {
+            font-size: 2.6rem;
+            margin-bottom: 6px;
+        }
+
+        .result-score {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 4px 0;
+        }
+
+        .result-meta {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn:active { transform: scale(0.99); }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--primary-text);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
     </style>
 </head>
 <body>
 
-    <div id="loading">🚀 Sun'iy intellekt savollarni tayyorlamoqda...</div>
-    <div id="quiz-container"></div>
-    <button id="finish-btn" class="send-btn" onclick="sendResultToBot()">Natijani yuborish</button>
+    <header class="hero">
+        <h1>77-Maktab Test Tizimi</h1>
+        <div class="badges" id="meta-badges"></div>
+    </header>
+
+    <div class="container">
+        <div class="sticky-stats" id="stats-bar">
+            <div class="stats-row">
+                <span id="progress-text">0 / 0 savol</span>
+                <span id="score-text">To'g'ri: 0</span>
+                <span id="timer-text">⏱ 00:00</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="notice" id="notice-box"></div>
+
+        <div id="loading">
+            <div class="spinner"></div>
+            Sun'iy intellekt savollarni tayyorlamoqda...
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="card result-card" id="result-card">
+            <div class="result-emoji" id="result-emoji">🎉</div>
+            <h2 style="margin: 0 0 6px;">Test yakunlandi!</h2>
+            <div class="result-score" id="result-score">0 / 0</div>
+            <div class="result-meta" id="result-meta"></div>
+            <button id="send-btn" class="btn btn-primary" onclick="sendResultToBot()">Natijani Telegram botga yuborish</button>
+            <button class="btn btn-secondary" onclick="restartQuiz()">🔄 Qayta boshlash</button>
+        </div>
+    </div>
 
     <script>
-        let tg = window.Telegram.WebApp;
-        tg.expand();
+        const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+        if (tg) {
+            tg.ready();
+            tg.expand();
+        }
 
-                const API_KEY = "ais-gemini-key-ce47cf5f1e3b45e@203524029702.iam.gserviceaccount.com"; 
+        // MUHIM: Haqiqiy API kalitni ochiq GitHub repoga joylamang!
+        // Uni backend/Cloudflare Worker orqali ishlating yoki faqat lokal test uchun qo'ying.
+        const API_KEY = "";
+        const MODEL_NAME = "gemini-3-5-flash";
 
         const params = new URLSearchParams(window.location.search);
-        const subject = params.get('subject') || 'Umumiy';
+        const subject = params.get('subject') || 'Informatika';
         const grade = params.get('grade') || '7';
         const quarter = params.get('quarter') || '1';
 
+        const LETTERS = ['A', 'B', 'C', 'D'];
+
+        let currentQuestions = [];
         let correctCount = 0;
-        let totalQs = 0;
+        let answeredCount = 0;
+        let elapsedSeconds = 0;
+        let timerInterval = null;
+
+        const DEMO_QUESTIONS = [
+            {
+                s: "Kompyuterning vaqtinchalik xotirasi qaysi?",
+                o: ["RAM (Tezkor xotira)", "HDD (Qattiq disk)", "Monitor"],
+                t: 0,
+                ex: "RAM (Random Access Memory) dasturlar ishlayotganda ma'lumotlarni vaqtincha saqlaydi."
+            },
+            {
+                s: "HTML hujjatida sahifa sarlavhasi qaysi teg ichida yoziladi?",
+                o: ["<p>", "<title>", "<br>"],
+                t: 1,
+                ex: "<title> tegi brauzer yorlig'ida ko'rinadigan sahifa sarlavhasini belgilaydi."
+            },
+            {
+                s: "1 bayt necha bitga teng?",
+                o: ["4 bit", "8 bit", "16 bit"],
+                t: 1,
+                ex: "Axborot o'lchov birligiga ko'ra 1 bayt = 8 bit."
+            },
+            {
+                s: "Tarmoqda kompyuterlarni bog'lab, ularni himoya qiluvchi qurilma qaysi?",
+                o: ["Firewall (Tarmoq ekrani)", "Printer", "Sichqoncha"],
+                t: 0,
+                ex: "Firewall kiruvchi va chiquvchi trafikni filtrlab, tarmoqni himoya qiladi."
+            },
+            {
+                s: "Qaysi kengaytma veb-sahifa faylini bildiradi?",
+                o: [".mp3", ".html", ".jpg"],
+                t: 1,
+                ex: ".html — HyperText Markup Language fayl formati bo'lib, veb-sahifalar uchun ishlatiladi."
+            }
+        ];
+
+        function renderMetaBadges() {
+            const box = document.getElementById('meta-badges');
+            box.textContent = '';
+            const items = [`📘 ${subject}`, `🎓 ${grade}-sinf`, `📅 ${quarter}-chorak`];
+            items.forEach(text => {
+                const span = document.createElement('span');
+                span.className = 'badge';
+                span.textContent = text;
+                box.appendChild(span);
+            });
+        }
+
+        function showNotice(message) {
+            const box = document.getElementById('notice-box');
+            box.textContent = message;
+            box.style.display = 'block';
+        }
+
+        function formatTime(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startTimer() {
+            stopTimer();
+            elapsedSeconds = 0;
+            document.getElementById('timer-text').textContent = `⏱ ${formatTime(0)}`;
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                document.getElementById('timer-text').textContent = `⏱ ${formatTime(elapsedSeconds)}`;
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateStats() {
+            const total = currentQuestions.length;
+            const percent = total ? Math.round((answeredCount / total) * 100) : 0;
+            document.getElementById('progress-text').textContent = `${answeredCount} / ${total} savol`;
+            document.getElementById('score-text').textContent = `To'g'ri: ${correctCount}`;
+            document.getElementById('progress-fill').style.width = `${percent}%`;
+        }
 
         async function generateQuestions() {
-            const prompt = `Menga ${subject} fanidan ${grade}-sinf, ${quarter}-chorak bo'yicha 5 ta test savoli tuz. 
-            Har bir savolda: savol matni, 3 ta variant va to'g'ri javob indeksi (0, 1 yoki 2) bo'lsin. 
-            Shuningdek, har bir savol uchun qisqa tahlil (tushuntirish) ham yoz.
-            Javobni FAQAT mana bu JSON formatida ber: [{"s": "savol", "o": ["v1", "v2", "v3"], "t": 0, "ex": "tushuntirish"}]`;
+            renderMetaBadges();
+
+            if (!API_KEY) {
+                showNotice("ℹ️ Demo rejim: API kalit kiritilmagani uchun namunaviy savollar yuklandi.");
+                currentQuestions = DEMO_QUESTIONS;
+                renderQuiz(currentQuestions);
+                return;
+            }
+
+            const prompt = `Menga ${subject} fanidan ${grade}-sinf, ${quarter}-chorak bo'yicha 5 ta test savoli tuz.
+Har bir savolda: savol matni ("s"), 3 ta variant ("o"), to'g'ri javob indeksi ("t": 0, 1 yoki 2) va qisqa tahlil ("ex") bo'lsin.
+Javobni FAQAT JSON massiv formatida qaytar:
+[{"s":"savol","o":["v1","v2","v3"],"t":0,"ex":"tushuntirish"}]`;
 
             try {
-                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${API_KEY}`, {
-                    method: "POST",
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({"contents": [{"parts": [{"text": prompt}]}]})
-                });
-                
+                const response = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "x-goog-api-key": API_KEY
+                        },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            generationConfig: { responseMimeType: "application/json" }
+                        })
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
                 const data = await response.json();
-                const text = data.candidates[0].content.parts[0].text;
-                const cleanJson = text.replace(/```json|```/g, "").trim();
-                const questions = JSON.parse(cleanJson);
-                
-                totalQs = questions.length;
-                renderQuiz(questions);
+                const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                const jsonMatch = rawText.match(/\[[\s\S]*\]/);
+                const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : rawText);
+
+                if (!Array.isArray(parsed) || parsed.length === 0) {
+                    throw new Error("Bo'sh yoki noto'g'ri JSON");
+                }
+
+                currentQuestions = parsed;
+                renderQuiz(currentQuestions);
             } catch (error) {
-                document.getElementById('loading').innerHTML = "❌ Xatolik yuz berdi. <br> API kalit yoki internetni tekshiring.";
                 console.error(error);
+                showNotice("⚠️ AI savollarini yuklab bo'lmadi. Namunaviy savollar ochildi.");
+                currentQuestions = DEMO_QUESTIONS;
+                renderQuiz(currentQuestions);
             }
         }
 
         function renderQuiz(qs) {
             document.getElementById('loading').style.display = 'none';
+            document.getElementById('stats-bar').style.display = 'block';
+            document.getElementById('result-card').style.display = 'none';
+
             const container = document.getElementById('quiz-container');
+            container.textContent = '';
+
+            correctCount = 0;
+            answeredCount = 0;
+            updateStats();
+            startTimer();
 
             qs.forEach((q, qIdx) => {
-                let html = `
-                <div class="card">
-                    <b>${qIdx + 1}. ${q.s}</b>
-                    <div id="options-${qIdx}">
-                        ${q.o.map((opt, oIdx) => `
-                            <div class="option" onclick="selectOption(this, ${oIdx}, ${q.t}, ${qIdx})">${opt}</div>
-                        `).join('')}
-                    </div>
-                    <div id="ex-${qIdx}" class="explanation"><b>💡 Tahlil:</b> ${q.ex}</div>
-                </div>`;
-                container.innerHTML += html;
-            });
+                const card = document.createElement('div');
+                card.className = 'card';
 
-            document.getElementById('finish-btn').style.display = 'block';
+                const title = document.createElement('div');
+                title.className = 'q-title';
+                const num = document.createElement('span');
+                num.className = 'q-num';
+                num.textContent = `${qIdx + 1}-savol`;
+                title.appendChild(num);
+                title.appendChild(document.createTextNode(q.s));
+                card.appendChild(title);
+
+                const optionsWrap = document.createElement('div');
+                optionsWrap.id = `options-${qIdx}`;
+
+                const exDiv = document.createElement('div');
+                exDiv.className = 'explanation';
+                const exLabel = document.createElement('strong');
+                exLabel.textContent = '💡 Tahlil: ';
+                exDiv.appendChild(exLabel);
+                exDiv.appendChild(document.createTextNode(q.ex || ''));
+
+                q.o.forEach((optText, oIdx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option';
+
+                    const letter = document.createElement('span');
+                    letter.className = 'option-letter';
+                    letter.textContent = LETTERS[oIdx] || (oIdx + 1);
+
+                    const label = document.createElement('span');
+                    label.textContent = optText;
+
+                    btn.appendChild(letter);
+                    btn.appendChild(label);
+                    btn.addEventListener('click', () => selectOption(optionsWrap, btn, oIdx, q.t, exDiv));
+                    optionsWrap.appendChild(btn);
+                });
+
+                card.appendChild(optionsWrap);
+                card.appendChild(exDiv);
+                container.appendChild(card);
+            });
         }
 
-        function selectOption(element, chosenIdx, correctIdx, qIdx) {
-            const optionsDiv = document.getElementById(`options-${qIdx}`);
-            if (optionsDiv.classList.contains('disabled')) return;
+        function selectOption(optionsWrap, chosenBtn, chosenIdx, correctIdx, exDiv) {
+            if (optionsWrap.dataset.answered === '1') return;
+            optionsWrap.dataset.answered = '1';
 
-            optionsDiv.classList.add('disabled');
-            document.getElementById(`ex-${qIdx}`).style.display = 'block';
+            const buttons = optionsWrap.querySelectorAll('.option');
+            buttons.forEach(b => b.disabled = true);
 
             if (chosenIdx === correctIdx) {
-                element.classList.add('correct');
+                chosenBtn.classList.add('correct');
                 correctCount++;
             } else {
-                element.classList.add('wrong');
-                optionsDiv.children[correctIdx].classList.add('correct');
+                chosenBtn.classList.add('wrong');
+                if (buttons[correctIdx]) buttons[correctIdx].classList.add('correct');
+            }
+
+            exDiv.style.display = 'block';
+            answeredCount++;
+            updateStats();
+
+            if (answeredCount === currentQuestions.length) {
+                showResultSummary();
             }
         }
 
+        function showResultSummary() {
+            stopTimer();
+            const total = currentQuestions.length;
+            const percent = total ? Math.round((correctCount / total) * 100) : 0;
+
+            let emoji = '💪';
+            let verdict = "Yana bir bor urinib ko'ring!";
+            if (percent >= 85) { emoji = '🏆'; verdict = "A'lo natija!"; }
+            else if (percent >= 65) { emoji = '👏'; verdict = "Yaxshi natija!"; }
+
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-score').textContent = `${correctCount} / ${total} (${percent}%)`;
+            document.getElementById('result-meta').textContent = `${verdict} Sarflangan vaqt: ${formatTime(elapsedSeconds)}`;
+
+            const sendBtn = document.getElementById('send-btn');
+            sendBtn.textContent = (tg && tg.initData)
+                ? 'Natijani Telegram botga yuborish'
+                : 'Natijani nusxalash (brauzer rejimi)';
+
+            const card = document.getElementById('result-card');
+            card.style.display = 'block';
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
         function sendResultToBot() {
+            const total = currentQuestions.length;
             const resultData = {
                 score: correctCount,
-                total: totalQs,
-                subject: subject
+                total,
+                percent: total ? Math.round((correctCount / total) * 100) : 0,
+                seconds: elapsedSeconds,
+                subject,
+                grade,
+                quarter
             };
-            tg.sendData(JSON.stringify(resultData));
-            tg.close();
+
+            if (tg && tg.initData) {
+                tg.sendData(JSON.stringify(resultData));
+                tg.close();
+            } else {
+                const text = `${subject} (${grade}-sinf, ${quarter}-chorak): ${resultData.score}/${resultData.total} (${resultData.percent}%) — ${formatTime(elapsedSeconds)}`;
+                navigator.clipboard?.writeText(text);
+                alert(`Natija nusxalandi:\n${text}`);
+            }
+        }
+
+        function restartQuiz() {
+            renderQuiz(currentQuestions);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         generateQuestions();
