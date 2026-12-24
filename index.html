@@ -24,18 +24,15 @@
             --warn-border: #eab308;
             --warn-text: #713f12;
         }
-
         * { box-sizing: border-box; }
-
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: var(--bg);
             color: var(--text);
             margin: 0;
-            padding: 0 0 32px;
+            padding: 0 0 36px;
             line-height: 1.45;
         }
-
         .hero {
             background: linear-gradient(135deg, var(--primary), #4f46e5);
             color: var(--primary-text);
@@ -44,31 +41,15 @@
             border-bottom-right-radius: 22px;
             box-shadow: 0 6px 20px rgba(37, 99, 235, 0.22);
         }
-
-        .hero h1 {
-            margin: 0 0 6px;
-            font-size: 1.25rem;
-            font-weight: 700;
-        }
-
-        .badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-size: 0.82rem;
-        }
-
+        .hero h1 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 700; }
+        .badges { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; }
         .badge {
             background: rgba(255, 255, 255, 0.18);
             padding: 4px 10px;
             border-radius: 999px;
-            backdrop-filter: blur(4px);
         }
-
         .sticky-stats {
-            position: sticky;
-            top: 0;
-            z-index: 20;
+            position: sticky; top: 0; z-index: 20;
             background: var(--card-bg);
             margin: -10px 14px 14px;
             padding: 10px 14px;
@@ -76,218 +57,108 @@
             box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
             display: none;
         }
-
         .stats-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.86rem;
-            font-weight: 600;
-            margin-bottom: 6px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.86rem; font-weight: 600; margin-bottom: 6px;
         }
-
         .progress-track {
-            width: 100%;
-            height: 7px;
-            background: #e2e8f0;
-            border-radius: 999px;
-            overflow: hidden;
+            width: 100%; height: 7px; background: #e2e8f0;
+            border-radius: 999px; overflow: hidden;
         }
-
         .progress-fill {
-            height: 100%;
-            width: 0%;
+            height: 100%; width: 0%;
             background: linear-gradient(90deg, var(--primary), #22c55e);
-            border-radius: 999px;
-            transition: width 0.3s ease;
+            border-radius: 999px; transition: width 0.3s ease;
         }
-
-        .container {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 0 14px;
-        }
-
+        .container { max-width: 680px; margin: 0 auto; padding: 0 14px; }
         .notice {
-            background: var(--warn-bg);
-            border-left: 4px solid var(--warn-border);
-            color: var(--warn-text);
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 0.85rem;
-            margin-bottom: 14px;
-            display: none;
+            background: var(--warn-bg); border-left: 4px solid var(--warn-border);
+            color: var(--warn-text); padding: 12px 14px; border-radius: 10px;
+            font-size: 0.9rem; margin-top: 14px; margin-bottom: 14px;
+            display: none; word-break: break-word;
         }
-
-        #loading {
-            text-align: center;
-            padding: 48px 20px;
-            color: var(--muted);
-            font-weight: 600;
+        .notice.error {
+            background: var(--err-bg); border-left-color: var(--err-border); color: var(--err-text);
         }
-
+        #loading { text-align: center; padding: 48px 20px; color: var(--muted); font-weight: 600; }
         .spinner {
-            width: 38px;
-            height: 38px;
-            border: 4px solid #cbd5e1;
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            margin: 0 auto 14px;
-            animation: spin 0.8s linear infinite;
+            width: 38px; height: 38px; border: 4px solid #cbd5e1;
+            border-top-color: var(--primary); border-radius: 50%;
+            margin: 0 auto 14px; animation: spin 0.8s linear infinite;
         }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
+        @keyframes spin { to { transform: rotate(360deg); } }
         .card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 18px;
-            margin-bottom: 14px;
-            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+            background: var(--card-bg); border-radius: 16px; padding: 18px;
+            margin-bottom: 14px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
             border: 1px solid rgba(148, 163, 184, 0.16);
         }
-
-        .q-title {
-            font-weight: 650;
-            font-size: 1rem;
-            margin-bottom: 12px;
+        .q-header {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
         }
-
         .q-num {
-            display: inline-block;
-            background: rgba(37, 99, 235, 0.12);
-            color: var(--primary);
-            padding: 2px 8px;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            margin-right: 6px;
+            background: rgba(37, 99, 235, 0.12); color: var(--primary);
+            padding: 3px 9px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
         }
-
+        .q-timer {
+            padding: 3px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+            background: #e0f2fe; color: #0369a1;
+        }
+        .q-timer.danger { background: var(--err-bg); color: var(--err-text); }
+        .diff-badge { font-size: 0.78rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+        .diff-easy { background: #dcfce7; color: #166534; }
+        .diff-medium { background: #fef9c3; color: #854d0e; }
+        .diff-hard { background: #fee2e2; color: #991b1b; }
+        .q-title { font-weight: 650; font-size: 1.02rem; margin-bottom: 12px; }
         .option {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            text-align: left;
-            background: var(--card-bg);
-            color: var(--text);
-            border: 2px solid var(--border);
-            padding: 11px 12px;
-            margin: 8px 0;
-            border-radius: 12px;
-            cursor: pointer;
-            font-size: 0.94rem;
-            transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+            display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+            background: var(--card-bg); color: var(--text); border: 2px solid var(--border);
+            padding: 11px 12px; margin: 8px 0; border-radius: 12px; cursor: pointer;
+            font-size: 0.94rem; transition: border-color 0.2s, background 0.2s;
         }
-
-        .option:hover:not(:disabled) {
-            border-color: var(--primary);
-            background: rgba(37, 99, 235, 0.05);
-        }
-
-        .option:active:not(:disabled) {
-            transform: scale(0.99);
-        }
-
+        .option:hover:not(:disabled) { border-color: var(--primary); background: rgba(37, 99, 235, 0.05); }
         .option-letter {
-            flex-shrink: 0;
-            width: 26px;
-            height: 26px;
-            border-radius: 8px;
-            background: #f1f5f9;
-            color: #334155;
-            font-weight: 700;
-            font-size: 0.82rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px;
+            background: #f1f5f9; color: #334155; font-weight: 700; font-size: 0.82rem;
+            display: flex; align-items: center; justify-content: center;
         }
-
-        .option.correct {
-            background: var(--ok-bg);
-            border-color: var(--ok-border);
-            color: var(--ok-text);
-        }
-        .option.correct .option-letter {
-            background: var(--ok-border);
-            color: #fff;
-        }
-
-        .option.wrong {
-            background: var(--err-bg);
-            border-color: var(--err-border);
-            color: var(--err-text);
-        }
-        .option.wrong .option-letter {
-            background: var(--err-border);
-            color: #fff;
-        }
-
+        .option.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+        .option.correct .option-letter { background: var(--ok-border); color: #fff; }
+        .option.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+        .option.wrong .option-letter { background: var(--err-border); color: #fff; }
         .explanation {
-            margin-top: 10px;
-            padding: 11px 12px;
-            background: var(--warn-bg);
-            color: var(--warn-text);
-            border-radius: 10px;
-            font-size: 0.88rem;
-            display: none;
-            border-left: 4px solid var(--warn-border);
+            margin-top: 10px; padding: 11px 12px; background: var(--warn-bg);
+            color: var(--warn-text); border-radius: 10px; font-size: 0.88rem;
+            display: none; border-left: 4px solid var(--warn-border);
         }
-
-        .result-card {
-            display: none;
-            text-align: center;
-            padding: 24px 18px;
+        .result-card { display: none; text-align: center; padding: 24px 18px; }
+        .result-emoji { font-size: 2.6rem; margin-bottom: 6px; }
+        .result-score { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 4px 0; }
+        .result-meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+        .cert-box {
+            display: none; margin: 14px 0; padding: 16px; border-radius: 14px;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 2px solid #f59e0b; color: #78350f;
         }
-
-        .result-emoji {
-            font-size: 2.6rem;
-            margin-bottom: 6px;
+        .cert-box h3 { margin: 0 0 4px; font-size: 1.05rem; }
+        .mistakes-box {
+            display: none; text-align: left; margin-top: 16px;
+            border-top: 1px solid var(--border); padding-top: 14px;
         }
-
-        .result-score {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin: 4px 0;
+        .mistakes-box h3 { margin: 0 0 10px; font-size: 0.98rem; }
+        .mistake-item {
+            background: #f8fafc; border-left: 4px solid var(--err-border);
+            border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; font-size: 0.86rem;
         }
-
-        .result-meta {
-            color: var(--muted);
-            font-size: 0.9rem;
-            margin-bottom: 16px;
-        }
-
         .btn {
-            width: 100%;
-            padding: 14px 16px;
-            border: none;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 10px;
-            transition: opacity 0.2s ease, transform 0.1s ease;
+            width: 100%; padding: 13px 16px; border: none; border-radius: 12px;
+            font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-top: 10px;
         }
-
-        .btn:active { transform: scale(0.99); }
-        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-        .btn-primary {
-            background: var(--primary);
-            color: var(--primary-text);
-        }
-
-        .btn-secondary {
-            background: #e2e8f0;
-            color: #0f172a;
-        }
+        .btn-primary { background: var(--primary); color: var(--primary-text); }
+        .btn-gold { background: #d97706; color: #fff; }
     </style>
 </head>
 <body>
-
     <header class="hero">
         <h1>77-Maktab Test Tizimi</h1>
         <div class="badges" id="meta-badges"></div>
@@ -306,10 +177,11 @@
         </div>
 
         <div class="notice" id="notice-box"></div>
+        <div class="notice" id="anticheat-box"></div>
 
         <div id="loading">
             <div class="spinner"></div>
-            Sun'iy intellekt savollarni tayyorlamoqda...
+            Savollar yuklanmoqda...
         </div>
 
         <div id="quiz-container"></div>
@@ -319,72 +191,67 @@
             <h2 style="margin: 0 0 6px;">Test yakunlandi!</h2>
             <div class="result-score" id="result-score">0 / 0</div>
             <div class="result-meta" id="result-meta"></div>
+
+            <div class="cert-box" id="cert-box">
+                <h3>🎖 A'lo natija — Yutuq nishoni!</h3>
+                <div style="font-size:0.86rem;">90%+ natija ko'rsatdingiz. Elektron sertifikatni yuklab oling:</div>
+                <button class="btn btn-gold" onclick="downloadCertificate()">📜 Sertifikatni yuklab olish (PNG)</button>
+            </div>
+
             <button id="send-btn" class="btn btn-primary" onclick="sendResultToBot()">Natijani Telegram botga yuborish</button>
-            <button class="btn btn-secondary" onclick="restartQuiz()">🔄 Qayta boshlash</button>
+
+            <div class="mistakes-box" id="mistakes-box">
+                <h3>📝 Xatolar ustida ishlash</h3>
+                <div id="mistakes-list"></div>
+            </div>
         </div>
     </div>
 
     <script>
         const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-        if (tg) {
-            tg.ready();
-            tg.expand();
-        }
+        if (tg) { tg.ready(); tg.expand(); }
 
-        // MUHIM: Haqiqiy API kalitni ochiq GitHub repoga joylamang!
-        // Uni backend/Cloudflare Worker orqali ishlating yoki faqat lokal test uchun qo'ying.
-const WORKER_URL = "https://snowy-cake-3d41.azimmardonovich.workers.dev/";
+        const WORKER_URL = "https://snowy-cake-3d41.azimmardonovich.workers.dev/";
         const params = new URLSearchParams(window.location.search);
         const subject = params.get('subject') || 'Informatika';
         const grade = params.get('grade') || '7';
         const quarter = params.get('quarter') || '1';
+        const uid = params.get('uid') || (tg?.initDataUnsafe?.user?.id ? String(tg.initDataUnsafe.user.id) : '');
+        const SAVE_KEY = `maktab77_save_${subject}_${grade}_${quarter}_${uid}`;
 
         const LETTERS = ['A', 'B', 'C', 'D'];
+        const DIFF_MAP = {
+            easy: { label: "🟢 Oson", cls: "diff-easy", sec: 20 },
+            medium: { label: "🟡 O'rta", cls: "diff-medium", sec: 35 },
+            hard: { label: "🔴 Qiyin", cls: "diff-hard", sec: 60 },
+        };
 
         let currentQuestions = [];
+        let currentIndex = 0;
         let correctCount = 0;
-        let answeredCount = 0;
-        let elapsedSeconds = 0;
-        let timerInterval = null;
+        let totalElapsed = 0;
+        let tabSwitches = 0;
+        let wrongList = [];
+        let quizActive = false;
+        let totalTimerInterval = null;
+        let questionTimerInterval = null;
+        let questionTimeLeft = 0;
 
-        const DEMO_QUESTIONS = [
-            {
-                s: "Kompyuterning vaqtinchalik xotirasi qaysi?",
-                o: ["RAM (Tezkor xotira)", "HDD (Qattiq disk)", "Monitor"],
-                t: 0,
-                ex: "RAM (Random Access Memory) dasturlar ishlayotganda ma'lumotlarni vaqtincha saqlaydi."
-            },
-            {
-                s: "HTML hujjatida sahifa sarlavhasi qaysi teg ichida yoziladi?",
-                o: ["<p>", "<title>", "<br>"],
-                t: 1,
-                ex: "<title> tegi brauzer yorlig'ida ko'rinadigan sahifa sarlavhasini belgilaydi."
-            },
-            {
-                s: "1 bayt necha bitga teng?",
-                o: ["4 bit", "8 bit", "16 bit"],
-                t: 1,
-                ex: "Axborot o'lchov birligiga ko'ra 1 bayt = 8 bit."
-            },
-            {
-                s: "Tarmoqda kompyuterlarni bog'lab, ularni himoya qiluvchi qurilma qaysi?",
-                o: ["Firewall (Tarmoq ekrani)", "Printer", "Sichqoncha"],
-                t: 0,
-                ex: "Firewall kiruvchi va chiquvchi trafikni filtrlab, tarmoqni himoya qiladi."
-            },
-            {
-                s: "Qaysi kengaytma veb-sahifa faylini bildiradi?",
-                o: [".mp3", ".html", ".jpg"],
-                t: 1,
-                ex: ".html — HyperText Markup Language fayl formati bo'lib, veb-sahifalar uchun ishlatiladi."
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && quizActive) {
+                tabSwitches++;
+                saveProgress();
+                const ac = document.getElementById('anticheat-box');
+                ac.className = tabSwitches >= 3 ? 'notice error' : 'notice';
+                ac.textContent = `⚠️ Ogohlantirish: test paytida oynadan ${tabSwitches} marta chiqdingiz. (3+ marta chiqsangiz natija reytingga kirmaydi.)`;
+                ac.style.display = 'block';
             }
-        ];
+        });
 
         function renderMetaBadges() {
             const box = document.getElementById('meta-badges');
             box.textContent = '';
-            const items = [`📘 ${subject}`, `🎓 ${grade}-sinf`, `📅 ${quarter}-chorak`];
-            items.forEach(text => {
+            [`📘 ${subject}`, `🎓 ${grade}-sinf`, `📅 ${quarter}-chorak`].forEach(text => {
                 const span = document.createElement('span');
                 span.className = 'badge';
                 span.textContent = text;
@@ -392,9 +259,10 @@ const WORKER_URL = "https://snowy-cake-3d41.azimmardonovich.workers.dev/";
             });
         }
 
-        function showNotice(message) {
+        function showNotice(msg, isError = false) {
             const box = document.getElementById('notice-box');
-            box.textContent = message;
+            box.className = isError ? 'notice error' : 'notice';
+            box.textContent = msg;
             box.style.display = 'block';
         }
 
@@ -404,203 +272,367 @@ const WORKER_URL = "https://snowy-cake-3d41.azimmardonovich.workers.dev/";
             return `${m}:${s}`;
         }
 
-        function startTimer() {
-            stopTimer();
-            elapsedSeconds = 0;
-            document.getElementById('timer-text').textContent = `⏱ ${formatTime(0)}`;
-            timerInterval = setInterval(() => {
-                elapsedSeconds++;
-                document.getElementById('timer-text').textContent = `⏱ ${formatTime(elapsedSeconds)}`;
-            }, 1000);
+        function saveProgress() {
+            if (!quizActive || !currentQuestions.length) return;
+            try {
+                localStorage.setItem(SAVE_KEY, JSON.stringify({
+                    questions: currentQuestions,
+                    currentIndex,
+                    correctCount,
+                    totalElapsed,
+                    tabSwitches,
+                    wrongList,
+                    savedAt: Date.now()
+                }));
+            } catch {}
         }
 
-        function stopTimer() {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(SAVE_KEY);
+                if (!raw) return null;
+                const d = JSON.parse(raw);
+                if (!Array.isArray(d.questions) || !d.questions.length) return null;
+                if (Date.now() - (d.savedAt || 0) > 2 * 60 * 60 * 1000) return null;
+                if (d.currentIndex >= d.questions.length) return null;
+                return d;
+            } catch { return null; }
+        }
+
+        function clearProgress() {
+            try { localStorage.removeItem(SAVE_KEY); } catch {}
+        }
+
+        function stopAllTimers() {
+            if (totalTimerInterval) { clearInterval(totalTimerInterval); totalTimerInterval = null; }
+            if (questionTimerInterval) { clearInterval(questionTimerInterval); questionTimerInterval = null; }
+        }
+
+        function startTotalTimer() {
+            if (totalTimerInterval) clearInterval(totalTimerInterval);
+            document.getElementById('timer-text').textContent = `⏱ ${formatTime(totalElapsed)}`;
+            totalTimerInterval = setInterval(() => {
+                totalElapsed++;
+                document.getElementById('timer-text').textContent = `⏱ ${formatTime(totalElapsed)}`;
+                if (totalElapsed % 5 === 0) saveProgress();
+            }, 1000);
         }
 
         function updateStats() {
             const total = currentQuestions.length;
-            const percent = total ? Math.round((answeredCount / total) * 100) : 0;
-            document.getElementById('progress-text').textContent = `${answeredCount} / ${total} savol`;
+            const done = Math.min(currentIndex, total);
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            document.getElementById('progress-text').textContent = `${done} / ${total} savol`;
             document.getElementById('score-text').textContent = `To'g'ri: ${correctCount}`;
-            document.getElementById('progress-fill').style.width = `${percent}%`;
+            document.getElementById('progress-fill').style.width = `${pct}%`;
         }
 
-      async function generateQuestions() {
-    renderMetaBadges();
+        async function initQuiz() {
+            renderMetaBadges();
 
-    if (!WORKER_URL) {
-        showNotice("ℹ️ Demo rejim: Worker manzili kiritilmagani uchun namunaviy savollar yuklandi.");
-        currentQuestions = DEMO_QUESTIONS;
-        renderQuiz(currentQuestions);
-        return;
-    }
+            const saved = loadProgress();
+            if (saved) {
+                currentQuestions = saved.questions;
+                currentIndex = saved.currentIndex;
+                correctCount = saved.correctCount;
+                totalElapsed = saved.totalElapsed;
+                tabSwitches = saved.tabSwitches || 0;
+                wrongList = saved.wrongList || [];
+                showNotice("♻️ Uzilib qolgan test tiklandi — qolgan savoldan davom eting.");
+                resumeQuiz();
+                return;
+            }
 
-    try {
-        const response = await fetch(WORKER_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ subject, grade, quarter })
-        });
+            try {
+                const response = await fetch(WORKER_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ subject, grade, quarter, uid })
+                });
+                const rawText = await response.text();
+                if (!response.ok) {
+                    let msg = `HTTP ${response.status}`;
+                    try { const e = JSON.parse(rawText); if (e.error) msg = e.error; } catch {}
+                    document.getElementById('loading').style.display = 'none';
+                    if (response.status === 429) {
+                        showNotice(msg, false);
+                        return;
+                    }
+                    if (response.status === 403) {
+                        showNotice(`🚫 ${msg}`, true);
+                        return;
+                    }
+                    throw new Error(msg);
+                }
 
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
+                const data = JSON.parse(rawText);
+                if (!Array.isArray(data.questions) || data.questions.length === 0) {
+                    throw new Error("Savollar topilmadi");
+                }
+                currentQuestions = data.questions;
+                startQuiz();
+            } catch (err) {
+                document.getElementById('loading').style.display = 'none';
+                showNotice(`⚠️ Savollarni yuklab bo'lmadi: ${err.message}. Internetni tekshirib qayta kiring.`, true);
+            }
         }
 
-        const data = await response.json();
-        if (!Array.isArray(data.questions) || data.questions.length === 0) {
-            throw new Error("Bo'sh javob keldi");
+        function startQuiz() {
+            currentIndex = 0;
+            correctCount = 0;
+            totalElapsed = 0;
+            tabSwitches = 0;
+            wrongList = [];
+            document.getElementById('anticheat-box').style.display = 'none';
+            resumeQuiz();
         }
 
-        currentQuestions = data.questions;
-        renderQuiz(currentQuestions);
-    } catch (error) {
-        console.error(error);
-        showNotice("⚠️ AI savollarini yuklab bo'lmadi. Namunaviy savollar ochildi.");
-        currentQuestions = DEMO_QUESTIONS;
-        renderQuiz(currentQuestions);
-    }
-}  
-        
-        function renderQuiz(qs) {
+        function resumeQuiz() {
+            quizActive = true;
             document.getElementById('loading').style.display = 'none';
             document.getElementById('stats-bar').style.display = 'block';
             document.getElementById('result-card').style.display = 'none';
+            updateStats();
+            startTotalTimer();
+            saveProgress();
+            renderCurrentQuestion();
+        }
 
+        function renderCurrentQuestion() {
+            if (questionTimerInterval) { clearInterval(questionTimerInterval); questionTimerInterval = null; }
             const container = document.getElementById('quiz-container');
             container.textContent = '';
 
-            correctCount = 0;
-            answeredCount = 0;
-            updateStats();
-            startTimer();
-
-            qs.forEach((q, qIdx) => {
-                const card = document.createElement('div');
-                card.className = 'card';
-
-                const title = document.createElement('div');
-                title.className = 'q-title';
-                const num = document.createElement('span');
-                num.className = 'q-num';
-                num.textContent = `${qIdx + 1}-savol`;
-                title.appendChild(num);
-                title.appendChild(document.createTextNode(q.s));
-                card.appendChild(title);
-
-                const optionsWrap = document.createElement('div');
-                optionsWrap.id = `options-${qIdx}`;
-
-                const exDiv = document.createElement('div');
-                exDiv.className = 'explanation';
-                const exLabel = document.createElement('strong');
-                exLabel.textContent = '💡 Tahlil: ';
-                exDiv.appendChild(exLabel);
-                exDiv.appendChild(document.createTextNode(q.ex || ''));
-
-                q.o.forEach((optText, oIdx) => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'option';
-
-                    const letter = document.createElement('span');
-                    letter.className = 'option-letter';
-                    letter.textContent = LETTERS[oIdx] || (oIdx + 1);
-
-                    const label = document.createElement('span');
-                    label.textContent = optText;
-
-                    btn.appendChild(letter);
-                    btn.appendChild(label);
-                    btn.addEventListener('click', () => selectOption(optionsWrap, btn, oIdx, q.t, exDiv));
-                    optionsWrap.appendChild(btn);
-                });
-
-                card.appendChild(optionsWrap);
-                card.appendChild(exDiv);
-                container.appendChild(card);
-            });
-        }
-
-        function selectOption(optionsWrap, chosenBtn, chosenIdx, correctIdx, exDiv) {
-            if (optionsWrap.dataset.answered === '1') return;
-            optionsWrap.dataset.answered = '1';
-
-            const buttons = optionsWrap.querySelectorAll('.option');
-            buttons.forEach(b => b.disabled = true);
-
-            if (chosenIdx === correctIdx) {
-                chosenBtn.classList.add('correct');
-                correctCount++;
-            } else {
-                chosenBtn.classList.add('wrong');
-                if (buttons[correctIdx]) buttons[correctIdx].classList.add('correct');
-            }
-
-            exDiv.style.display = 'block';
-            answeredCount++;
-            updateStats();
-
-            if (answeredCount === currentQuestions.length) {
+            if (currentIndex >= currentQuestions.length) {
                 showResultSummary();
+                return;
             }
+
+            const q = currentQuestions[currentIndex];
+            const diff = DIFF_MAP[q.d] || DIFF_MAP.medium;
+            questionTimeLeft = Number(q.sec) || diff.sec;
+
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const header = document.createElement('div');
+            header.className = 'q-header';
+            header.innerHTML =
+                `<span class="q-num">${currentIndex + 1} / ${currentQuestions.length}-savol</span>` +
+                `<span class="diff-badge ${diff.cls}">${diff.label}</span>` +
+                `<span class="q-timer" id="q-timer">⏳ ${questionTimeLeft}s</span>`;
+            card.appendChild(header);
+
+            const title = document.createElement('div');
+            title.className = 'q-title';
+            title.textContent = q.s;
+            card.appendChild(title);
+
+            const optionsWrap = document.createElement('div');
+            const exDiv = document.createElement('div');
+            exDiv.className = 'explanation';
+            exDiv.innerHTML = `<strong>💡 Tahlil: </strong>`;
+            exDiv.appendChild(document.createTextNode(q.ex || ''));
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'btn btn-primary';
+            nextBtn.style.display = 'none';
+            nextBtn.textContent = currentIndex + 1 === currentQuestions.length
+                ? "Natijani ko'rish 🏁"
+                : "Keyingi savol ➡️";
+            nextBtn.onclick = () => {
+                currentIndex++;
+                updateStats();
+                saveProgress();
+                renderCurrentQuestion();
+            };
+
+            const lockQuestion = (chosenBtn, chosenIdx, timedOut = false) => {
+                if (optionsWrap.dataset.answered === '1') return;
+                optionsWrap.dataset.answered = '1';
+                if (questionTimerInterval) { clearInterval(questionTimerInterval); questionTimerInterval = null; }
+
+                const buttons = optionsWrap.querySelectorAll('.option');
+                buttons.forEach(b => b.disabled = true);
+
+                if (!timedOut && chosenIdx === q.t) {
+                    chosenBtn.classList.add('correct');
+                    correctCount++;
+                } else {
+                    if (chosenBtn) chosenBtn.classList.add('wrong');
+                    if (buttons[q.t]) buttons[q.t].classList.add('correct');
+                    if (timedOut) {
+                        const tNote = document.createElement('strong');
+                        tNote.textContent = '⏰ Vaqt tugadi! ';
+                        exDiv.prepend(tNote);
+                    }
+                    wrongList.push({
+                        num: currentIndex + 1,
+                        s: q.s,
+                        yours: timedOut ? "Vaqt tugadi" : (q.o[chosenIdx] || "-"),
+                        correct: q.o[q.t] || "-",
+                        ex: q.ex || ""
+                    });
+                }
+                exDiv.style.display = 'block';
+                nextBtn.style.display = 'block';
+                document.getElementById('score-text').textContent = `To'g'ri: ${correctCount}`;
+                saveProgress();
+            };
+
+            q.o.forEach((optText, oIdx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option';
+
+                const letter = document.createElement('span');
+                letter.className = 'option-letter';
+                letter.textContent = LETTERS[oIdx] || (oIdx + 1);
+
+                const label = document.createElement('span');
+                label.textContent = optText;
+
+                btn.appendChild(letter);
+                btn.appendChild(label);
+                btn.onclick = () => lockQuestion(btn, oIdx, false);
+                optionsWrap.appendChild(btn);
+            });
+
+            card.appendChild(optionsWrap);
+            card.appendChild(exDiv);
+            card.appendChild(nextBtn);
+            container.appendChild(card);
+
+            const timerEl = document.getElementById('q-timer');
+            questionTimerInterval = setInterval(() => {
+                questionTimeLeft--;
+                if (timerEl) {
+                    timerEl.textContent = `⏳ ${Math.max(0, questionTimeLeft)}s`;
+                    if (questionTimeLeft <= 5) timerEl.classList.add('danger');
+                }
+                if (questionTimeLeft <= 0) {
+                    lockQuestion(null, -1, true);
+                }
+            }, 1000);
         }
 
         function showResultSummary() {
-            stopTimer();
+            quizActive = false;
+            stopAllTimers();
+            clearProgress();
+
             const total = currentQuestions.length;
             const percent = total ? Math.round((correctCount / total) * 100) : 0;
+            const suspicious = (total >= 10 && totalElapsed < 30) || tabSwitches >= 3;
 
-            let emoji = '💪';
-            let verdict = "Yana bir bor urinib ko'ring!";
+            let emoji = '💪', verdict = "Keyingi safar albatta sizga omad boqadi!";
             if (percent >= 85) { emoji = '🏆'; verdict = "A'lo natija!"; }
             else if (percent >= 65) { emoji = '👏'; verdict = "Yaxshi natija!"; }
 
             document.getElementById('result-emoji').textContent = emoji;
             document.getElementById('result-score').textContent = `${correctCount} / ${total} (${percent}%)`;
-            document.getElementById('result-meta').textContent = `${verdict} Sarflangan vaqt: ${formatTime(elapsedSeconds)}`;
+            document.getElementById('result-meta').textContent =
+                `${verdict} Vaqt: ${formatTime(totalElapsed)}` +
+                (tabSwitches > 0 ? ` • Oynadan chiqish: ${tabSwitches}` : '');
 
-            const sendBtn = document.getElementById('send-btn');
-            sendBtn.textContent = (tg && tg.initData)
+            document.getElementById('cert-box').style.display = (!suspicious && percent >= 90) ? 'block' : 'none';
+
+            const mBox = document.getElementById('mistakes-box');
+            const mList = document.getElementById('mistakes-list');
+            mList.textContent = '';
+            if (wrongList.length > 0) {
+                wrongList.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'mistake-item';
+                    div.innerHTML =
+                        `<div><strong>${item.num}-savol:</strong> ${item.s}</div>` +
+                        `<div style="color:#991b1b;margin-top:4px;">❌ Sizning javob: ${item.yours}</div>` +
+                        `<div style="color:#166534;">✅ To'g'ri javob: ${item.correct}</div>` +
+                        (item.ex ? `<div style="color:#475569;margin-top:3px;">💡 ${item.ex}</div>` : '');
+                    mList.appendChild(div);
+                });
+                mBox.style.display = 'block';
+            } else {
+                mBox.style.display = 'none';
+            }
+
+            document.getElementById('send-btn').textContent = (tg && tg.initData)
                 ? 'Natijani Telegram botga yuborish'
                 : 'Natijani nusxalash (brauzer rejimi)';
+            document.getElementById('result-card').style.display = 'block';
+        }
 
-            const card = document.getElementById('result-card');
-            card.style.display = 'block';
-            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        function downloadCertificate() {
+            const total = currentQuestions.length;
+            const percent = total ? Math.round((correctCount / total) * 100) : 0;
+            const userName = tg?.initDataUnsafe?.user?.first_name || "O'quvchi";
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 1000;
+            canvas.height = 650;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#fffbeb';
+            ctx.fillRect(0, 0, 1000, 650);
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 14;
+            ctx.strokeRect(24, 24, 952, 602);
+            ctx.strokeStyle = '#1e3a8a';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(42, 42, 916, 566);
+
+            ctx.fillStyle = '#1e3a8a';
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 42px sans-serif';
+            ctx.fillText('77-MAKTAB • SERTIFIKAT', 500, 140);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = '24px sans-serif';
+            ctx.fillText("Ushbu sertifikat quyidagi o'quvchiga beriladi:", 500, 210);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 48px sans-serif';
+            ctx.fillText(userName, 500, 285);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = '26px sans-serif';
+            ctx.fillText(`${subject} • ${grade}-sinf • ${quarter}-chorak`, 500, 355);
+
+            ctx.fillStyle = '#d97706';
+            ctx.font = 'bold 54px sans-serif';
+            ctx.fillText(`${correctCount} / ${total} (${percent}%)`, 500, 440);
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = '20px sans-serif';
+            ctx.fillText(`Sarflangan vaqt: ${formatTime(totalElapsed)} • ${new Date().toLocaleDateString('uz-UZ')}`, 500, 520);
+
+            const link = document.createElement('a');
+            link.download = `77-maktab-sertifikat-${subject}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
         }
 
         function sendResultToBot() {
             const total = currentQuestions.length;
-            const resultData = {
+            const payload = {
                 score: correctCount,
                 total,
                 percent: total ? Math.round((correctCount / total) * 100) : 0,
-                seconds: elapsedSeconds,
-                subject,
-                grade,
-                quarter
+                seconds: totalElapsed,
+                tabSwitches,
+                subject, grade, quarter
             };
-
             if (tg && tg.initData) {
-                tg.sendData(JSON.stringify(resultData));
+                tg.sendData(JSON.stringify(payload));
                 tg.close();
             } else {
-                const text = `${subject} (${grade}-sinf, ${quarter}-chorak): ${resultData.score}/${resultData.total} (${resultData.percent}%) — ${formatTime(elapsedSeconds)}`;
+                const text = `${subject} (${grade}-sinf, ${quarter}-chorak): ${payload.score}/${payload.total} (${payload.percent}%) — ${formatTime(totalElapsed)}`;
                 navigator.clipboard?.writeText(text);
                 alert(`Natija nusxalandi:\n${text}`);
             }
         }
 
-        function restartQuiz() {
-            renderQuiz(currentQuestions);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        generateQuestions();
+        initQuiz();
     </script>
 </body>
 </html>
